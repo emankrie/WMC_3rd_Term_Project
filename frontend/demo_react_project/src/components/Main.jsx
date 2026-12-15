@@ -50,5 +50,47 @@ export default function Main() {
         }
     };
 
-    
+    // Toggle between login and signup modes
+  const handleSignUpText = () => {
+    setLoginMode(prev => !prev);
+  };
+
+  // Handle input updates
+  const handleUsernameInput = (e) => {
+    setUsername(e.target.value);
+  };
+
+  const handlePasswordInput = (e) => {
+    setPassword(e.target.value);
+  };
+
+  return (
+    <>
+      {/* Display server messages */}
+      <div className={data.success ? 'status ok-status' : 'status error-status'}>
+        {data.message}
+      </div>
+
+      {/* Our reusable form component */}
+      <Form
+        handleSubmit={handleSubmit}
+        handleUsernameInput={handleUsernameInput}
+        handlePasswordInput={handlePasswordInput}
+        username={username}
+        password={password}
+        isLoginMode={isLoginMode}
+        submitBtnText={submitBtnText}
+      />
+
+      {/* Toggle login/signup button */}
+      <div className="signup-wrapper">
+        <p>{modeText}</p>
+        <button onClick={handleSignUpText} className="login-btn signup-btn">
+          {toggleBtnText}
+        </button>
+      </div>
+    </>
+  );
+
+
 }
