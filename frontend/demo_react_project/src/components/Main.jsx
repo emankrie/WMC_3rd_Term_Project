@@ -1,0 +1,54 @@
+import { useState, useContext } from 'react';
+import { useNavigate } from 'react-router';
+import { ProfileContext } from '../contexts/profileContext.jsx';
+import Form from './Form.jsx';
+import { registerUser, loginUser } from '../services/authServices.js';
+
+export default function Main() {
+    // Access the login function from context
+    const { login } = useContext(ProfileContext);
+
+    //Hook from React Router to navigate pages
+    const navigate = useNavigate();
+
+    // State for fomr input
+    const [ username, setUsername ] = useState('');
+    const [ password, setPassword ] = useState('');
+
+    // State to store server response or error
+    const [ data, setData ] = useState('');
+    const [ err, setErr ] = useState(null);
+
+    //State to toggle between login on signup/register mode
+    const [ isLoginMode, setLoginMode ] = useState(true);
+
+    // Texts that change depending on login/sinup
+    const submitBtnText = isLoginMode ? 'Login' : 'Sign up';
+    const toggleBtnText = isLoginMode ? 'Sign up' : 'Login';
+    const modeText = isLoginMode ? 'No account yet?' : 'Already have an account?';
+
+    //Form submit handler
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        
+        try {
+            //Decide which function to call based on mode
+            const calledFunction = isLoginMode ? loginMode : registerUser;
+            const result = await calledFunction(username, password);
+
+            //Store server response
+            setData(result);
+
+            //if login/signup was successful
+            if (result.token) {
+                login(result.token);
+                navigate('/profile');
+            }
+        } catch (err) {
+            console.log(err);
+            setErr(err);
+        }
+    };
+
+    
+}
